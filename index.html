@@ -1,0 +1,118 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroTwin AI v20 - Nông Nghiệp Thông Minh</title>
+    <!-- Thư viện giao diện Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              agro: {
+                50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac',
+                400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d',
+                800: '#166534', 900: '#14532d', 950: '#052e16',
+              },
+            },
+            fontFamily: {
+              sans: ['SF Pro Display', '-apple-system', 'sans-serif'],
+            },
+            animation: {
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- CSS Tùy chỉnh -->
+    <style>
+      @import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+      body { background-color: #f8fafc; font-family: 'SF Pro Display', sans-serif; }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 16px;
+      }
+    </style>
+
+    <!-- Map thư viện (Để tải React từ internet) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "lucide-react": "https://esm.sh/lucide-react@0.263.1"
+      }
+    }
+    </script>
+  </head>
+  
+  <body class="bg-slate-50 text-slate-900 min-h-screen">
+    <!-- Cái hộp chứa ứng dụng -->
+    <div id="root"></div>
+
+    <!-- ĐÂY LÀ PHẦN ĐỘNG CƠ MỚI (Logic Javascript) -->
+    <script type="module">
+      import React, { useState, useEffect } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { Leaf, Activity, Droplets, Sun } from 'lucide-react';
+
+      // Tạo giao diện ứng dụng (Component)
+      function App() {
+        const [status, setStatus] = useState("Đang kết nối vệ tinh...");
+
+        useEffect(() => {
+          setTimeout(() => setStatus("Hệ thống hoạt động bình thường"), 2000);
+        }, []);
+
+        return React.createElement(
+          'div', 
+          { className: "p-6 max-w-4xl mx-auto" },
+          [
+            // Header
+            React.createElement('header', { key: 'header', className: "mb-8 text-center" }, 
+              React.createElement('h1', { className: "text-4xl font-bold text-agro-800 mb-2" }, "AgroTwin AI"),
+              React.createElement('p', { className: "text-slate-500" }, "Trợ lý nông nghiệp kỹ thuật số v2.0")
+            ),
+
+            // Main Status Card
+            React.createElement('div', { key: 'main-card', className: "glass-panel p-8 shadow-xl mb-6 flex flex-col items-center justify-center min-h-[200px]" },
+              React.createElement(Leaf, { className: "w-16 h-16 text-agro-500 mb-4 animate-pulse-slow" }),
+              React.createElement('h2', { className: "text-2xl font-semibold text-slate-800" }, status),
+              React.createElement('p', { className: "mt-2 text-slate-500" }, "Dữ liệu thời gian thực từ cảm biến")
+            ),
+
+            // Grid Stats
+            React.createElement('div', { key: 'grid', className: "grid grid-cols-1 md:grid-cols-3 gap-4" },
+              [
+                { icon: Droplets, label: "Độ ẩm đất", value: "78%", color: "text-blue-500" },
+                { icon: Sun, label: "Ánh sáng", value: "High", color: "text-yellow-500" },
+                { icon: Activity, label: "Sức khỏe cây", value: "98/100", color: "text-green-500" }
+              ].map((item, index) => 
+                React.createElement('div', { key: index, className: "bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center gap-4" },
+                  React.createElement(item.icon, { className: `w-8 h-8 ${item.color}` }),
+                  React.createElement('div', {}, 
+                    React.createElement('div', { className: "text-sm text-slate-400" }, item.label),
+                    React.createElement('div', { className: "text-xl font-bold" }, item.value)
+                  )
+                )
+              )
+            )
+          ]
+        );
+      }
+
+      // Lệnh khởi động: Vẽ App vào trong div id="root"
+      const root = createRoot(document.getElementById('root'));
+      root.render(React.createElement(App));
+    </script>
+  </body>
+</html>
+```
